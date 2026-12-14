@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Capítulo I: Contextualización de la investigación - PUCE Manabí</title>
+    <!-- Tailwind CSS desde CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Configuración de colores oficiales PUCE -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        puce: {
+                            blue: '#003876',      /* Azul Principal PUCE */
+                            lightblue: '#009cde', /* Azul Secundario PUCE */
+                            gray: '#58595b',      /* Gris Institucional PUCE */
+                            dark: '#001e42',
+                            light: '#f4f7fa'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Fira+Code:wght@400;600&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc;
+            color: #1e293b;
+        }
+        .code-font {
+            font-family: 'Fira Code', monospace;
+        }
+        .tab-active {
+            border-bottom: 4px solid #009cde;
+            color: #003876;
+            font-weight: 700;
+            background-color: #ffffff;
+        }
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col bg-slate-50">
+
+    <!-- CABECERA INSTITUCIONAL CON LOGO LOCAL PUCE MANABÍ -->
+    <header class="bg-puce-blue text-white shadow-xl border-b-4 border-puce-lightblue sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col sm:flex-row justify-between items-center gap-4">
+            <div class="flex items-center space-x-4">
+                <!-- Imagen Local del Logo PUCE -->
+                <div class="bg-white p-2 rounded-lg shadow-inner flex items-center justify-center">
+                    <img src="PUCELOGO.png" alt="PUCE Logo" class="h-12 w-auto object-contain" onerror="this.style.display='none'; document.getElementById('logo-fallback').style.display='block';">
+                    <div id="logo-fallback" class="hidden font-bold text-puce-blue text-lg px-2">PUCE LOGO</div>
+                </div>
+                <div>
+                    <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight text-white">Capítulo I: Contextualización de la investigación</h1>
+                    <p class="text-xs sm:text-sm text-puce-lightblue font-medium">Pontificia Universidad Católica del Ecuador - Sede Manabí • Carrera de Software</p>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- NAVEGACIÓN PRINCIPAL BASADA EN LA ESTRUCTURA DEL CAPÍTULO I -->
+    <nav class="bg-white shadow-md border-b border-slate-200 sticky top-[73px] z-40">
+        <div class="max-w-7xl mx-auto px-2 sm:px-6 lg:px-8">
+            <div class="flex overflow-x-auto space-x-1 sm:space-x-2 py-2 no-scrollbar" id="nav-tabs">
+                <button onclick="switchTab('subtema-1-1')" id="tab-subtema-1-1" class="tab-btn px-4 py-3 rounded-t-lg font-semibold text-xs sm:text-sm whitespace-nowrap transition-all duration-200 text-slate-600 hover:text-puce-blue hover:bg-slate-100 flex items-center gap-2 tab-active">
+                    <span class="bg-puce-blue text-white text-xs px-2 py-0.5 rounded-full font-bold">1.1</span>
+                    <span>Problema de investigación</span>
+                </button>
+                <button onclick="switchTab('subtema-1-2')" id="tab-subtema-1-2" class="tab-btn px-4 py-3 rounded-t-lg font-semibold text-xs sm:text-sm whitespace-nowrap transition-all duration-200 text-slate-600 hover:text-puce-blue hover:bg-slate-100 flex items-center gap-2">
+                    <span class="bg-puce-blue text-white text-xs px-2 py-0.5 rounded-full font-bold">1.2</span>
+                    <span>Objetivos (general y específicos)</span>
+                </button>
+                <button onclick="switchTab('subtema-1-3')" id="tab-subtema-1-3" class="tab-btn px-4 py-3 rounded-t-lg font-semibold text-xs sm:text-sm whitespace-nowrap transition-all duration-200 text-slate-600 hover:text-puce-blue hover:bg-slate-100 flex items-center gap-2">
+                    <span class="bg-puce-blue text-white text-xs px-2 py-0.5 rounded-full font-bold">1.3</span>
+                    <span>Justificación del proyecto</span>
+                </button>
+                <button onclick="switchTab('subtema-1-4')" id="tab-subtema-1-4" class="tab-btn px-4 py-3 rounded-t-lg font-semibold text-xs sm:text-sm whitespace-nowrap transition-all duration-200 text-slate-600 hover:text-puce-blue hover:bg-slate-100 flex items-center gap-2">
+                    <span class="bg-puce-lightblue text-white text-xs px-2 py-0.5 rounded-full font-bold">Lab</span>
+                    <span>Auditoría interactiva del capítulo</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">
+
+        <!-- ========================================================== -->
+        <!-- SECCIÓN 1.1: PROBLEMA DE INVESTIGACIÓN                     -->
+        <!-- ========================================================== -->
+        <section id="subtema-1-1" class="tab-content block space-y-8">
+            
+            <div class="bg-white p-6 sm:p-8 rounded-xl shadow-md border-l-8 border-puce-blue">
+                <div class="flex items-center gap-3 mb-4">
+                    <span class="bg-puce-blue text-white font-black text-lg px-3 py-1 rounded-md">1.1</span>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold text-puce-blue">Problema de investigación</h2>
+                </div>
+                <p class="text-slate-700 text-base sm:text-lg leading-relaxed mb-3">
+                    Todo proyecto de ingeniería de software y videojuegos nace de una necesidad real observada en un contexto específico. El error más frecuente al redactar este apartado consiste en empezar hablando directamente de la tecnología (<em>"Vamos a programar un juego en Godot..."</em>) sin haber demostrado previamente cuál es la problemática humana, educativa o social que exige una solución.
+                </p>
+                <p class="text-slate-700 text-base leading-relaxed">
+                    Para lograr la coherencia metodológica del problema de investigación, este se estructura en tres niveles encadenados: <strong>planteamiento del problema</strong>, <strong>formulación del problema</strong> y <strong>sistematización del problema</strong>.
+                </p>
+            </div>
+
+            <!-- 1.1.1 Planteamiento del problema -->
+            <div class="bg-white p-6 sm:p-8 rounded-xl shadow-md border border-slate-200 space-y-6">
+                <h3 class="text-xl font-bold text-puce-blue pb-2 border-b-2 border-puce-lightblue">1.1.1. Planteamiento del problema (método del embudo y diagnóstico)</h3>
+                
+                <p class="text-slate-700 leading-relaxed">
+                    El planteamiento del problema describe la situación actual de forma objetiva, desde el panorama global hasta el entorno puntual donde se aplicará el proyecto (<strong>enfoque macro &rarr; meso &rarr; micro</strong>), organizando los hechos mediante cuatro elementos de diagnóstico:
+                </p>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+                    <div class="p-4 bg-slate-50 rounded-xl border-t-4 border-puce-blue">
+                        <span class="text-xs font-bold uppercase text-puce-blue">1. Síntomas</span>
+                        <h4 class="font-bold text-slate-800 text-base mt-1">¿Qué se observa?</h4>
+                        <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">
+                            Hechos visibles y medibles del problema (ej. baja motivación, dificultad para comprender instrucciones textuales, abandono de actividades).
+                        </p>
+                    </div>
+                    <div class="p-4 bg-slate-50 rounded-xl border-t-4 border-puce-lightblue">
+                        <span class="text-xs font-bold uppercase text-puce-lightblue">2. Causas</span>
+                        <h4 class="font-bold text-slate-800 text-base mt-1">¿Por qué ocurre?</h4>
+                        <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">
+                            Factores que originan esos síntomas (ej. herramientas tradicionales rígidas, ausencia de pictogramas universales, falta de retroalimentación sonora).
+                        </p>
+                    </div>
+                    <div class="p-4 bg-slate-50 rounded-xl border-t-4 border-amber-500">
+                        <span class="text-xs font-bold uppercase text-amber-700">3. Pronóstico</span>
+                        <h4 class="font-bold text-slate-800 text-base mt-1">¿Qué pasará si sigue igual?</h4>
+                        <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">
+                            Consecuencias a mediano y largo plazo si no se interviene (ej. persistencia de brechas de aprendizaje y exclusión digital).
+                        </p>
+                    </div>
+                    <div class="p-4 bg-slate-50 rounded-xl border-t-4 border-emerald-600">
+                        <span class="text-xs font-bold uppercase text-emerald-700">4. Control al pronóstico</span>
+                        <h4 class="font-bold text-slate-800 text-base mt-1">¿Cómo se puede revertir?</h4>
+                        <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">
+                            Breve apertura hacia la necesidad de una alternativa interactiva accesible (sin detallar todavía código ni arquitectura interna).
+                        </p>
+                    </div>
+                </div>
+
+                <!-- ANALOGÍA 1.1.1 (Consulta médica) -->
+                <div class="bg-gradient-to-r from-slate-100 to-sky-50 p-5 rounded-xl border border-slate-300 shadow-sm mt-6">
+                    <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+                        <div>
+                            <span class="text-xs font-bold uppercase tracking-wider text-puce-lightblue">Comprensión práctica</span>
+                            <h4 class="text-base font-bold text-puce-blue">Analogía 1: La consulta médica antes de emitir una receta</h4>
+                        </div>
+                        <button onclick="toggleAnalogia('analogia-1-1-1')" class="px-4 py-2 bg-puce-blue hover:bg-puce-dark text-white rounded-lg font-semibold text-xs transition-all shadow flex items-center gap-2">
+                            <span>Ver analogía para fijar el concepto</span>
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                        </button>
+                    </div>
+                    <div id="analogia-1-1-1" class="hidden mt-4 pt-4 border-t border-slate-300 text-slate-700 text-xs sm:text-sm leading-relaxed space-y-3">
+                        <p>
+                            Cuando un paciente acude al médico, el doctor no escribe en el primer renglón de la historia clínica: <em>"Se le administrará jarabe X cada 8 horas"</em>. Primero registra los <strong>síntomas</strong> (fiebre, dolor de garganta), analiza las <strong>causas</strong> (infección viral o bacteriana) y advierte el <strong>pronóstico</strong> (si no se trata, puede complicarse).
+                        </p>
+                        <p>
+                            En su proyecto ocurre igual: el <strong>planteamiento del problema</strong> es la historia clínica del usuario y su contexto. Solo al final se abre la puerta a la posible terapia (<em>control al pronóstico</em>).
+                        </p>
+                    </div>
+                </div>
+
+                <!-- ANALOGÍA ADICIONAL (Relación de pareja / novios) -->
+                <div class="bg-gradient-to-r from-slate-100 to-amber-50/70 p-5 rounded-xl border border-slate-300 shadow-sm mt-4">
+                    <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+                        <div>
+                            <span class="text-xs font-bold uppercase tracking-wider text-amber-700">Comprensión cotidiana</span>
+                            <h4 class="text-base font-bold text-puce-blue">Analogía 2: Una discusión de pareja y el diagnóstico de la causa real</h4>
+                        </div>
+                        <button onclick="toggleAnalogia('analogia-pareja')" class="px-4 py-2 bg-puce-blue hover:bg-puce-dark text-white rounded-lg font-semibold text-xs transition-all shadow flex items-center gap-2">
+                            <span>Ver analogía para fijar el concepto</span>
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                        </button>
+                    </div>
+                    <div id="analogia-pareja" class="hidden mt-4 pt-4 border-t border-slate-300 text-slate-700 text-xs sm:text-sm leading-relaxed space-y-3">
+                        <p>
+                            Imagine una relación de novios: la chica está seria, responde con monosílabos y evita conversar. Si el novio se queda solo con el <strong>síntoma superficial</strong> (<em>"está enojada porque sí"</em>) o llega imponiendo una solución inmediata sin escuchar (<em>"ya te compré un helado, contenta"</em>), el problema real no se resuelve y la molestia crece (<strong>pronóstico negativo</strong>).
+                        </p>
+                        <p>
+                            Para resolver el conflicto, el novio primero debe identificar qué ocurrió realmente (<strong>causa raíz</strong>: falta de tiempo de calidad o un compromiso olvidado) y formular una pregunta abierta y honesta sin asumir la respuesta (<em>"¿Qué situación te hizo sentir incómoda hoy?"</em>). Lo mismo pasa en un proyecto: si no diagnostica la causa verdadera del usuario antes de ofrecer el software, la solución fracasa.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 1.1.2 Formulación y 1.1.3 Sistematización del problema -->
+            <div class="bg-white p-6 sm:p-8 rounded-xl shadow-md border border-slate-200 space-y-6">
+                <h3 class="text-xl font-bold text-puce-blue pb-2 border-b-2 border-puce-lightblue">1.1.2. Formulación del problema y 1.1.3. Sistematización del problema</h3>
+                
+                <div class="p-4 bg-amber-50 border-l-4 border-amber-500 rounded-r-lg text-xs sm:text-sm text-slate-800">
+                    <p class="font-bold text-amber-900 mb-1">Regla de oro metodológica (error crítico detectado en revisiones):</p>
+                    <p class="leading-relaxed">
+                        <strong>Una pregunta de investigación nunca debe contener su propia respuesta ni adelantar la solución técnica.</strong> Si en la pregunta usted ya escribe <em>"¿Cómo desarrollar un videojuego en Godot con pictogramas y audio para...?"</em>, usted ya se respondió solo antes de investigar. La pregunta debe interrogar sobre el <strong>fenómeno o problema</strong>, no sobre la herramienta que usted ya decidió construir.
+                    </p>
+                </div>
+
+                <!-- Comparativa Visual: Incorrecto vs Correcto -->
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    <!-- Columna Incorrecta -->
+                    <div class="p-5 bg-rose-50/70 rounded-xl border border-rose-200 space-y-3">
+                        <div class="flex items-center gap-2">
+                            <span class="bg-rose-600 text-white text-xs font-bold px-2.5 py-0.5 rounded">INCORRECTO</span>
+                            <h4 class="font-bold text-rose-900 text-sm">Preguntas con la respuesta incluida</h4>
+                        </div>
+                        <div class="p-3 bg-white rounded-lg border border-rose-200 text-xs space-y-2">
+                            <p class="font-bold text-slate-800">Formulación del problema (mal planteada):</p>
+                            <p class="text-rose-800 italic">"¿Cómo diseñar y programar un videojuego 3D en Godot Engine usando pictogramas y audio espacial para mejorar el aprendizaje de niños?"</p>
+                            <p class="text-[11px] text-slate-500"><strong>Falla:</strong> Ya dice qué hacer (videojuego 3D), con qué (Godot, pictogramas, audio) y para qué. No deja nada por investigar.</p>
+                        </div>
+                        <div class="p-3 bg-white rounded-lg border border-rose-200 text-xs space-y-2">
+                            <p class="font-bold text-slate-800">Sistematización del problema (mal planteada):</p>
+                            <p class="text-rose-800 italic">• ¿Qué nodos de CanvasLayer y AudioStreamPlayer se deben programar en GDScript?<br>• ¿Cómo exportar el ejecutable final del videojuego?</p>
+                            <p class="text-[11px] text-slate-500"><strong>Falla:</strong> Son preguntas de manual técnico, no subpreguntas derivadas del problema real.</p>
+                        </div>
+                    </div>
+
+                    <!-- Columna Correcta -->
+                    <div class="p-5 bg-emerald-50/70 rounded-xl border border-emerald-200 space-y-3">
+                        <div class="flex items-center gap-2">
+                            <span class="bg-emerald-600 text-white text-xs font-bold px-2.5 py-0.5 rounded">CORRECTO</span>
+                            <h4 class="font-bold text-emerald-900 text-sm">Preguntas abiertas centradas en el problema</h4>
+                        </div>
+                        <div class="p-3 bg-white rounded-lg border border-emerald-200 text-xs space-y-2">
+                            <p class="font-bold text-slate-800">Formulación del problema (una pregunta general):</p>
+                            <p class="text-emerald-900 font-medium">"¿De qué manera la ausencia de entornos interactivos tridimensionales accesibles incide en la comprensión y autonomía de los usuarios frente a [problemática/contexto]?"</p>
+                            <p class="text-[11px] text-slate-500"><strong>Acierto:</strong> Plantea la incógnita central. Su respuesta directa será el <strong>objetivo general</strong>.</p>
+                        </div>
+                        <div class="p-3 bg-white rounded-lg border border-emerald-200 text-xs space-y-2">
+                            <p class="font-bold text-slate-800">Sistematización del problema (subpreguntas específicas):</p>
+                            <p class="text-emerald-900 font-medium">
+                                1. ¿Cuáles son las principales barreras de interacción y comprensión que enfrentan los usuarios en los recursos actuales?<br>
+                                2. ¿Qué requerimientos visuales, sonoros y de accesibilidad debe reunir un entorno interactivo 3D para facilitar una experiencia intuitiva?<br>
+                                3. ¿Cuál es el nivel de usabilidad e impacto funcional de la solución interactiva al ser validada con los usuarios?
+                            </p>
+                            <p class="text-[11px] text-slate-500"><strong>Acierto:</strong> Cada subpregunta da origen exacto a un <strong>objetivo específico</strong>.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Esquema de encadenamiento -->
+                <div class="bg-slate-900 text-slate-100 p-5 rounded-xl code-font text-xs sm:text-sm leading-relaxed shadow-inner">
+                    <p class="text-puce-lightblue font-bold mb-2 uppercase text-xs tracking-wider">Regla de encadenamiento obligatorio:</p>
+<pre><code><span class="text-sky-400 font-bold">Formulación del problema (pregunta general)</span>       <span class="text-amber-300">&lt;===&gt;</span>  <span class="text-emerald-400 font-bold">Objetivo general</span>
+<span class="text-sky-400 font-bold">Sistematización del problema:</span>
+   ├── Subpregunta específica 1 (diagnóstico)         <span class="text-amber-300">&lt;===&gt;</span>  <span class="text-emerald-400">Objetivo específico 1</span>
+   ├── Subpregunta específica 2 (diseño / requerim.)  <span class="text-amber-300">&lt;===&gt;</span>  <span class="text-emerald-400">Objetivo específico 2</span>
+   ├── Subpregunta específica 3 (construcción)        <span class="text-amber-300">&lt;===&gt;</span>  <span class="text-emerald-400">Objetivo específico 3</span>
+   └── Subpregunta específica 4 (validación)          <span class="text-amber-300">&lt;===&gt;</span>  <span class="text-emerald-400">Objetivo específico 4</span></code></pre>
+                </div>
+
+                <!-- ANALOGÍA 1.1.2 / 1.1.3 -->
+                <div class="bg-gradient-to-r from-slate-100 to-sky-50 p-5 rounded-xl border border-slate-300 shadow-sm mt-6">
+                    <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+                        <div>
+                            <span class="text-xs font-bold uppercase tracking-wider text-puce-lightblue">Comprensión práctica</span>
+                            <h4 class="text-base font-bold text-puce-blue">Analogía: La investigación de un detective o perito forense</h4>
+                        </div>
+                        <button onclick="toggleAnalogia('analogia-1-1-2')" class="px-4 py-2 bg-puce-blue hover:bg-puce-dark text-white rounded-lg font-semibold text-xs transition-all shadow flex items-center gap-2">
+                            <span>Ver analogía para fijar el concepto</span>
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                        </button>
+                    </div>
+                    <div id="analogia-1-1-2" class="hidden mt-4 pt-4 border-t border-slate-300 text-slate-700 text-xs sm:text-sm leading-relaxed space-y-3">
+                        <p>
+                            Un detective no llega a una escena y pregunta al testigo: <em>"¿Verdad que el sospechoso entró por la ventana con una llave inglesa a las 10 de la noche?"</em> (eso sería meter la respuesta dentro de la pregunta).
+                        </p>
+                        <p>
+                            El detective formula una pregunta macro abierta: <em>"¿Cómo se produjo el ingreso sin forzar la puerta principal?"</em> (<strong>formulación</strong>) y la divide en subpreguntas investigables: <em>"¿Qué huellas quedaron?"</em>, <em>"¿A qué hora falló la alarma?"</em> (<strong>sistematización</strong>). Las acciones que realizará para responder cada pregunta serán sus <strong>objetivos</strong>.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================== -->
+        <!-- SECCIÓN 1.2: OBJETIVOS (GENERAL Y ESPECÍFICOS)             -->
+        <!-- ========================================================== -->
+        <section id="subtema-1-2" class="tab-content hidden space-y-8">
+            
+            <div class="bg-white p-6 sm:p-8 rounded-xl shadow-md border-l-8 border-puce-blue">
+                <div class="flex items-center gap-3 mb-4">
+                    <span class="bg-puce-blue text-white font-black text-lg px-3 py-1 rounded-md">1.2</span>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold text-puce-blue">Objetivos de la investigación</h2>
+                </div>
+                <p class="text-slate-700 text-base sm:text-lg leading-relaxed">
+                    Los objetivos constituyen la respuesta directa y accionable a las preguntas planteadas en el problema de investigación. Para que un objetivo sea metodológicamente aceptable en ingeniería de software, <strong>tanto el objetivo general como cada objetivo específico deben cumplir rigurosamente con la estructura: verbo en infinitivo + qué + cómo + para.</strong>
+                </p>
+            </div>
+
+            <!-- Fórmula Qué + Cómo + Para -->
+            <div class="bg-white p-6 sm:p-8 rounded-xl shadow-md border border-slate-200 space-y-6">
+                <h3 class="text-xl font-bold text-puce-blue pb-2 border-b-2 border-puce-lightblue">1.2.1. Objetivo general y anatomía obligatoria (qué + cómo + para)</h3>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+                    <div class="p-5 bg-sky-50 rounded-xl border-l-4 border-puce-blue">
+                        <span class="inline-block bg-puce-blue text-white text-xs font-extrabold px-2.5 py-1 rounded mb-2">1. El qué (producto / acción)</span>
+                        <h4 class="font-bold text-slate-800 text-base mb-1">Verbo infinitivo + objeto</h4>
+                        <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                            Inicia con un único verbo medible en infinitivo (<em>desarrollar, diseñar, implementar, evaluar, analizar</em>) seguido del producto o acción concreta que se va a construir.
+                        </p>
+                    </div>
+
+                    <div class="p-5 bg-indigo-50 rounded-xl border-l-4 border-puce-lightblue">
+                        <span class="inline-block bg-puce-lightblue text-white text-xs font-extrabold px-2.5 py-1 rounded mb-2">2. El cómo (método / tecnología)</span>
+                        <h4 class="font-bold text-slate-800 text-base mb-1">Mediante / a través de...</h4>
+                        <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                            Indica los medios técnicos, arquitecturas, herramientas o metodologías con los que se ejecutará la acción (ej. <em>mediante el motor gráfico Godot Engine, interfaces accesibles basadas en pictogramas y retroalimentación sonora</em>).
+                        </p>
+                    </div>
+
+                    <div class="p-5 bg-emerald-50 rounded-xl border-l-4 border-emerald-600">
+                        <span class="inline-block bg-emerald-600 text-white text-xs font-extrabold px-2.5 py-1 rounded mb-2">3. El para (finalidad / impacto)</span>
+                        <h4 class="font-bold text-slate-800 text-base mb-1">Para / con el fin de...</h4>
+                        <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                            Expresa el propósito final o beneficio medible en el usuario que resuelve el problema planteado (ej. <em>para fortalecer la comprensión interactiva y autonomía de los usuarios en...</em>).
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Ejemplo desglosado de Objetivo General -->
+                <div class="p-5 bg-slate-900 text-slate-100 rounded-xl space-y-3 shadow-inner">
+                    <p class="text-xs font-bold uppercase tracking-wider text-puce-lightblue">Ejemplo modelo de objetivo general:</p>
+                    <p class="text-sm sm:text-base leading-relaxed">
+                        <span class="bg-puce-blue text-white px-2 py-0.5 rounded font-semibold">[Qué] Desarrollar un prototipo de videojuego tridimensional interactivo</span>
+                        <span class="bg-sky-700 text-white px-2 py-0.5 rounded font-semibold">[Cómo] mediante el motor gráfico Godot Engine, mecánicas físicas en 3D, interfaces accesibles basadas en pictogramas y retroalimentación sonora espacial</span>
+                        <span class="bg-emerald-700 text-white px-2 py-0.5 rounded font-semibold">[Para] para potenciar el aprendizaje intuitivo y la participación inclusiva de los usuarios en [contexto específico].</span>
+                    </p>
+                </div>
+            </div>
+
+            <!-- 1.2.2 Objetivos Específicos encadenados -->
+            <div class="bg-white p-6 sm:p-8 rounded-xl shadow-md border border-slate-200 space-y-6">
+                <h3 class="text-xl font-bold text-puce-blue pb-2 border-b-2 border-puce-lightblue">1.2.2. Objetivos específicos: secuencia lógica y estructura completa</h3>
+                
+                <p class="text-slate-700 leading-relaxed text-sm sm:text-base">
+                    Los objetivos específicos son los escalones operativos necesarios para alcanzar el objetivo general. <strong>Cada objetivo específico también debe contener su propio qué, cómo y para</strong>, evitando redacciones incompletas como <em>"Crear las pantallas del juego"</em> (donde faltan el cómo y el para).
+                </p>
+
+                <div class="space-y-4">
+                    <div class="p-4 bg-slate-50 rounded-xl border border-slate-200">
+                        <div class="flex items-center justify-between mb-1.5">
+                            <span class="text-xs font-bold text-puce-blue uppercase">Objetivo específico 1 (responde a subpregunta 1 • fase diagnóstico)</span>
+                            <span class="text-[11px] bg-slate-200 text-slate-700 px-2 py-0.5 rounded font-mono">qué + cómo + para</span>
+                        </div>
+                        <p class="text-xs sm:text-sm text-slate-800 leading-relaxed">
+                            <strong class="text-puce-blue">Analizar los requerimientos funcionales y de accesibilidad del usuario objetivo</strong> <span class="text-sky-700 font-medium">mediante la revisión documental y observación directa del entorno</span>, <span class="text-emerald-700 font-medium">para definir las mecánicas interactivas y criterios visuales adecuados al proyecto.</span>
+                        </p>
+                    </div>
+
+                    <div class="p-4 bg-slate-50 rounded-xl border border-slate-200">
+                        <div class="flex items-center justify-between mb-1.5">
+                            <span class="text-xs font-bold text-puce-blue uppercase">Objetivo específico 2 (responde a subpregunta 2 • fase diseño)</span>
+                            <span class="text-[11px] bg-slate-200 text-slate-700 px-2 py-0.5 rounded font-mono">qué + cómo + para</span>
+                        </div>
+                        <p class="text-xs sm:text-sm text-slate-800 leading-relaxed">
+                            <strong class="text-puce-blue">Diseñar la arquitectura de escenas tridimensionales y la interfaz gráfica inclusiva</strong> <span class="text-sky-700 font-medium">a través del modelado de activos 3D, pictogramas de alto contraste y jerarquías de nodos Control</span>, <span class="text-emerald-700 font-medium">para garantizar una navegación clara y comprensible en todas las etapas del videojuego.</span>
+                        </p>
+                    </div>
+
+                    <div class="p-4 bg-slate-50 rounded-xl border border-slate-200">
+                        <div class="flex items-center justify-between mb-1.5">
+                            <span class="text-xs font-bold text-puce-blue uppercase">Objetivo específico 3 (responde a subpregunta 3 • fase implementación)</span>
+                            <span class="text-[11px] bg-slate-200 text-slate-700 px-2 py-0.5 rounded font-mono">qué + cómo + para</span>
+                        </div>
+                        <p class="text-xs sm:text-sm text-slate-800 leading-relaxed">
+                            <strong class="text-puce-blue">Implementar la lógica de interacción, físicas, audio espacial y persistencia de configuraciones</strong> <span class="text-sky-700 font-medium">mediante scripts modulares en GDScript y señales desacopladas en Godot Engine</span>, <span class="text-emerald-700 font-medium">para asegurar una respuesta multisensorial estable y personalizada en tiempo real.</span>
+                        </p>
+                    </div>
+
+                    <div class="p-4 bg-slate-50 rounded-xl border border-slate-200">
+                        <div class="flex items-center justify-between mb-1.5">
+                            <span class="text-xs font-bold text-puce-blue uppercase">Objetivo específico 4 (responde a subpregunta 4 • fase validación)</span>
+                            <span class="text-[11px] bg-slate-200 text-slate-700 px-2 py-0.5 rounded font-mono">qué + cómo + para</span>
+                        </div>
+                        <p class="text-xs sm:text-sm text-slate-800 leading-relaxed">
+                            <strong class="text-puce-blue">Evaluar la usabilidad, accesibilidad y rendimiento técnico del prototipo</strong> <span class="text-sky-700 font-medium">mediante pruebas funcionales estructuradas y métricas de ejecución</span>, <span class="text-emerald-700 font-medium">para verificar el cumplimiento de los requerimientos inclusivos establecidos.</span>
+                        </p>
+                    </div>
+                </div>
+
+                <!-- ANALOGÍA 1.2 -->
+                <div class="bg-gradient-to-r from-slate-100 to-sky-50 p-5 rounded-xl border border-slate-300 shadow-sm mt-6">
+                    <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+                        <div>
+                            <span class="text-xs font-bold uppercase tracking-wider text-puce-lightblue">Comprensión práctica</span>
+                            <h4 class="text-base font-bold text-puce-blue">Analogía: Planificar la construcción de una vivienda habitacional</h4>
+                        </div>
+                        <button onclick="toggleAnalogia('analogia-1-2')" class="px-4 py-2 bg-puce-blue hover:bg-puce-dark text-white rounded-lg font-semibold text-xs transition-all shadow flex items-center gap-2">
+                            <span>Ver analogía para fijar el concepto</span>
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                        </button>
+                    </div>
+                    <div id="analogia-1-2" class="hidden mt-4 pt-4 border-t border-slate-300 text-slate-700 text-xs sm:text-sm leading-relaxed space-y-3">
+                        <p>
+                            El <strong>objetivo general</strong> es entregar la casa terminada y habitable (<em>qué</em>: construir una vivienda; <em>cómo</em>: mediante planos estructurales y materiales sismorresistentes; <em>para</em>: brindar un hogar seguro a una familia).
+                        </p>
+                        <p>
+                            Los <strong>objetivos específicos</strong> son las fases obligatorias en orden lógico: 1) estudiar el suelo, 2) diseñar los planos, 3) levantar cimientos y paredes, 4) inspeccionar instalaciones eléctricas. Si falta el cómo o el para en cualquiera de ellas, los albañiles no sabrían con qué material trabajar ni con qué propósito.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================== -->
+        <!-- SECCIÓN 1.3: JUSTIFICACIÓN                                 -->
+        <!-- ========================================================== -->
+        <section id="subtema-1-3" class="tab-content hidden space-y-8">
+            
+            <div class="bg-white p-6 sm:p-8 rounded-xl shadow-md border-l-8 border-puce-blue">
+                <div class="flex items-center gap-3 mb-4">
+                    <span class="bg-puce-blue text-white font-black text-lg px-3 py-1 rounded-md">1.3</span>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold text-puce-blue">Justificación del proyecto</h2>
+                </div>
+                <p class="text-slate-700 text-base sm:text-lg leading-relaxed">
+                    La justificación responde a la pregunta: <strong>¿por qué vale la pena desarrollar este proyecto y qué aporte real genera?</strong> Debe evitar frases vacías o clichés como <em>"hoy en día la tecnología avanza muy rápido"</em> o <em>"es muy importante porque ayuda a las personas"</em>, y en su lugar argumentar con sustento técnico, social y práctico.
+                </p>
+            </div>
+
+            <div class="bg-white p-6 sm:p-8 rounded-xl shadow-md border border-slate-200 space-y-6">
+                <h3 class="text-xl font-bold text-puce-blue pb-2 border-b-2 border-puce-lightblue">1.3.1. Los cuatro pilares de una justificación idónea</h3>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="p-5 bg-slate-50 rounded-xl border-l-4 border-puce-blue">
+                        <h4 class="font-bold text-puce-blue text-lg mb-2">1. Justificación técnica y tecnológica</h4>
+                        <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+                            Explica por qué la arquitectura seleccionada (ej. Godot Engine, renderizado 3D en tiempo real, programación desacoplada por señales, almacenamiento local <code>user://</code> y licencia libre MIT) es la idónea para resolver el problema sin costos de regalías y con alto rendimiento.
+                        </p>
+                    </div>
+
+                    <div class="p-5 bg-slate-50 rounded-xl border-l-4 border-puce-lightblue">
+                        <h4 class="font-bold text-puce-lightblue text-lg mb-2">2. Justificación social e inclusiva</h4>
+                        <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+                            Identifica quiénes son los beneficiarios directos e indirectos y cómo el uso de pictogramas, alto contraste y retroalimentación sonora elimina barreras cognitivas, visuales o de lectoescritura.
+                        </p>
+                    </div>
+
+                    <div class="p-5 bg-slate-50 rounded-xl border-l-4 border-emerald-600">
+                        <h4 class="font-bold text-emerald-800 text-lg mb-2">3. Justificación práctica</h4>
+                        <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+                            Demuestra cómo el prototipo funcional transforma un proceso pasivo o teórico en una experiencia interactiva aplicable en aulas, centros terapéuticos o entornos de capacitación reales.
+                        </p>
+                    </div>
+
+                    <div class="p-5 bg-slate-50 rounded-xl border-l-4 border-amber-500">
+                        <h4 class="font-bold text-amber-800 text-lg mb-2">4. Viabilidad y factibilidad</h4>
+                        <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+                            Sustenta que el equipo cuenta con las capacidades de ingeniería de software, herramientas de código abierto, activos 3D y tiempo académico necesarios para culminar el producto funcional.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Comparador Débil vs Sólida -->
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-5 pt-2">
+                    <div class="p-4 bg-rose-50 rounded-xl border border-rose-200 text-xs sm:text-sm">
+                        <span class="bg-rose-600 text-white text-xs font-bold px-2 py-0.5 rounded">REDACCIÓN DÉBIL (EVITAR)</span>
+                        <p class="text-rose-900 italic mt-2 leading-relaxed">
+                            "Este proyecto se justifica porque actualmente la tecnología y los videojuegos son muy populares en todo el mundo y creemos que hacer un juego en 3D será bonito y útil para los estudiantes."
+                        </p>
+                    </div>
+                    <div class="p-4 bg-emerald-50 rounded-xl border border-emerald-200 text-xs sm:text-sm">
+                        <span class="bg-emerald-600 text-white text-xs font-bold px-2 py-0.5 rounded">REDACCIÓN SÓLIDA (IDÓNEA)</span>
+                        <p class="text-emerald-900 font-medium mt-2 leading-relaxed">
+                            "Desde el ámbito social e inclusivo, el proyecto responde a la necesidad de reducir las barreras de comprensión en usuarios con dificultades de lectura mediante interfaces basadas en pictogramas universales y apoyo sonoro. Técnicamente, se sustenta en el uso de Godot Engine bajo licencia abierta, permitiendo desplegar simulaciones 3D ligeras y configurables localmente."
+                        </p>
+                    </div>
+                </div>
+
+                <!-- ANALOGÍA 1.3 -->
+                <div class="bg-gradient-to-r from-slate-100 to-sky-50 p-5 rounded-xl border border-slate-300 shadow-sm mt-6">
+                    <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+                        <div>
+                            <span class="text-xs font-bold uppercase tracking-wider text-puce-lightblue">Comprensión práctica</span>
+                            <h4 class="text-base font-bold text-puce-blue">Analogía: Defender un proyecto ante un comité de inversión</h4>
+                        </div>
+                        <button onclick="toggleAnalogia('analogia-1-3')" class="px-4 py-2 bg-puce-blue hover:bg-puce-dark text-white rounded-lg font-semibold text-xs transition-all shadow flex items-center gap-2">
+                            <span>Ver analogía para fijar el concepto</span>
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                        </button>
+                    </div>
+                    <div id="analogia-1-3" class="hidden mt-4 pt-4 border-t border-slate-300 text-slate-700 text-xs sm:text-sm leading-relaxed space-y-3">
+                        <p>
+                            Imagine que presenta su proyecto ante un comité que decidirá si aprueba los recursos para construirlo. Si usted les dice: <em>"Apruébenlo porque los videojuegos están de moda"</em>, rechazarán la propuesta.
+                        </p>
+                        <p>
+                            En cambio, si demuestra: <strong>a quién beneficia exactamente</strong> (social), <strong>qué problema práctico resuelve</strong> (práctica) y <strong>por qué la tecnología elegida es eficiente y sostenible</strong> (técnica), su propuesta resulta irrefutable.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================== -->
+        <!-- SECCIÓN 1.4: LABORATORIO DE AUDITORÍA INTERACTIVA          -->
+        <!-- ========================================================== -->
+        <section id="subtema-1-4" class="tab-content hidden space-y-8">
+            
+            <div class="bg-white p-6 sm:p-8 rounded-xl shadow-md border-l-8 border-puce-lightblue">
+                <div class="flex items-center gap-3 mb-4">
+                    <span class="bg-puce-lightblue text-white font-black text-lg px-3 py-1 rounded-md">Lab</span>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold text-puce-blue">Laboratorio de auditoría interactiva del capítulo</h2>
+                </div>
+                <p class="text-slate-700 text-base leading-relaxed">
+                    Utilice estas dos herramientas interactivas en clase para auditar en tiempo real la redacción de sus preguntas de investigación y verificar que sus objetivos cumplan estrictamente con la estructura <strong>verbo + qué + cómo + para</strong>.
+                </p>
+            </div>
+
+            <!-- Herramienta 1: Auditor de Preguntas (Formulación y Sistematización) -->
+            <div class="bg-white p-6 sm:p-8 rounded-xl shadow-md border border-slate-200 space-y-5">
+                <div class="flex items-center justify-between border-b-2 border-puce-lightblue pb-2">
+                    <h3 class="text-xl font-bold text-puce-blue">1. Detector de preguntas con respuesta incluida</h3>
+                    <span class="text-xs bg-puce-blue text-white px-2.5 py-1 rounded font-bold">Auditoría de preguntas</span>
+                </div>
+                <p class="text-xs sm:text-sm text-slate-600">
+                    Escriba su <strong>formulación del problema</strong> o una pregunta de <strong>sistematización</strong> para comprobar si está cometiendo el error de adelantar la solución técnica dentro de la pregunta:
+                </p>
+                <div class="space-y-3">
+                    <textarea id="audit-question-input" rows="2" class="w-full p-3 rounded-lg border border-slate-300 text-sm focus:outline-none focus:border-puce-blue" placeholder="Ejemplo: ¿Cómo desarrollar un videojuego en Godot con pictogramas para enseñar matemáticas?"></textarea>
+                    <div class="flex flex-wrap gap-2">
+                        <button onclick="auditQuestion()" class="px-4 py-2 bg-puce-blue hover:bg-puce-dark text-white rounded-lg text-xs font-bold transition shadow">
+                            Auditar pregunta
+                        </button>
+                        <button onclick="loadQuestionExample('bad')" class="px-3 py-2 bg-rose-100 hover:bg-rose-200 text-rose-800 rounded-lg text-xs font-semibold transition">
+                            Cargar ejemplo incorrecto
+                        </button>
+                        <button onclick="loadQuestionExample('good')" class="px-3 py-2 bg-emerald-100 hover:bg-emerald-200 text-emerald-800 rounded-lg text-xs font-semibold transition">
+                            Cargar ejemplo correcto
+                        </button>
+                    </div>
+                </div>
+                <div id="audit-question-result" class="hidden p-4 rounded-xl text-xs sm:text-sm leading-relaxed"></div>
+            </div>
+
+            <!-- Herramienta 2: Constructor y Validador Qué + Cómo + Para -->
+            <div class="bg-white p-6 sm:p-8 rounded-xl shadow-md border border-slate-200 space-y-5">
+                <div class="flex items-center justify-between border-b-2 border-puce-lightblue pb-2">
+                    <h3 class="text-xl font-bold text-puce-blue">2. Constructor y validador de objetivos (qué + cómo + para)</h3>
+                    <span class="text-xs bg-puce-lightblue text-white px-2.5 py-1 rounded font-bold">Auditoría de objetivos</span>
+                </div>
+                <p class="text-xs sm:text-sm text-slate-600">
+                    Complete los tres bloques obligatorios de su objetivo general o específico para ensamblarlo y verificar su coherencia metodológica:
+                </p>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <div>
+                        <label class="block text-xs font-bold text-puce-blue uppercase mb-1">1. ¿Qué se va a hacer? (verbo infinitivo + objeto)</label>
+                        <input type="text" id="obj-que" class="w-full p-2.5 rounded-lg border border-slate-300 text-xs sm:text-sm" placeholder="Ej. Implementar la interfaz de usuario accesible">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-puce-lightblue uppercase mb-1">2. ¿Cómo se hará? (mediante / a través de...)</label>
+                        <input type="text" id="obj-como" class="w-full p-2.5 rounded-lg border border-slate-300 text-xs sm:text-sm" placeholder="Ej. mediante nodos Control, pictogramas y audio en Godot">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-emerald-700 uppercase mb-1">3. ¿Para qué se hace? (finalidad en el usuario)</label>
+                        <input type="text" id="obj-para" class="w-full p-2.5 rounded-lg border border-slate-300 text-xs sm:text-sm" placeholder="Ej. para facilitar la comprensión intuitiva sin barreras lectoras">
+                    </div>
+                </div>
+                <button onclick="buildAndValidateObjective()" class="px-5 py-2.5 bg-puce-blue hover:bg-puce-dark text-white rounded-lg text-xs font-bold transition shadow">
+                    Ensamblar y validar objetivo
+                </button>
+                <div id="obj-builder-result" class="hidden p-4 rounded-xl bg-slate-900 text-slate-100 text-xs sm:text-sm leading-relaxed space-y-2"></div>
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- PIE DE PÁGINA INSTITUCIONAL PUCE MANABÍ -->
+    <footer class="bg-puce-dark text-slate-300 py-6 border-t-4 border-puce-blue mt-auto">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs sm:text-sm">
+            <div>
+                <p class="font-bold text-white">Pontificia Universidad Católica del Ecuador - Sede Manabí</p>
+                <p class="text-slate-400">Carrera de Software</p>
+            </div>
+            <div class="text-center sm:text-right text-slate-400">
+                <p>Material académico autorizado - Metodología de Proyectos</p>
+                <p class="text-xs text-puce-lightblue">Capítulo I: Contextualización de la investigación</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- LÓGICA DE NAVEGACIÓN, ANALOGÍAS Y AUDITORÍA INTERACTIVA -->
+    <script>
+        function switchTab(tabId) {
+            const contents = document.querySelectorAll('.tab-content');
+            contents.forEach(content => {
+                content.classList.add('hidden');
+                content.classList.remove('block');
+            });
+
+            const buttons = document.querySelectorAll('.tab-btn');
+            buttons.forEach(btn => {
+                btn.classList.remove('tab-active');
+            });
+
+            const activeContent = document.getElementById(tabId);
+            if (activeContent) {
+                activeContent.classList.remove('hidden');
+                activeContent.classList.add('block');
+            }
+
+            const activeTabBtn = document.getElementById('tab-' + tabId);
+            if (activeTabBtn) {
+                activeTabBtn.classList.add('tab-active');
+            }
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function toggleAnalogia(analogiaId) {
+            const target = document.getElementById(analogiaId);
+            if (target) {
+                target.classList.toggle('hidden');
+            }
+        }
+
+        function loadQuestionExample(type) {
+            const input = document.getElementById('audit-question-input');
+            if (type === 'bad') {
+                input.value = '¿Cómo desarrollar un videojuego 3D en Godot Engine con pictogramas y audio para mejorar el aprendizaje de los niños?';
+            } else {
+                input.value = '¿De qué manera la falta de recursos interactivos visuales y sonoros incide en la comprensión y autonomía de los niños durante su aprendizaje?';
+            }
+            auditQuestion();
+        }
+
+        function auditQuestion() {
+            const raw = document.getElementById('audit-question-input').value.trim();
+            const box = document.getElementById('audit-question-result');
+            if (!raw) {
+                box.className = 'p-4 rounded-xl bg-amber-50 border border-amber-300 text-amber-900 text-xs sm:text-sm';
+                box.textContent = 'Por favor, ingrese una pregunta de investigación para auditarla.';
+                box.classList.remove('hidden');
+                return;
+            }
+
+            const lower = raw.toLowerCase();
+            const solutionKeywords = ['godot', 'videojuego', 'software', 'aplicación', 'app', 'desarrollar', 'programar', 'gdscript', 'canvaslayer', 'audiostreamplayer', 'crear un'];
+            const found = solutionKeywords.filter(k => lower.includes(k));
+            const hasQuestionMarks = raw.includes('¿') && raw.includes('?');
+
+            if (found.length > 0) {
+                box.className = 'p-4 rounded-xl bg-rose-50 border border-rose-300 text-rose-900 text-xs sm:text-sm space-y-1.5';
+                box.innerHTML = `
+                    <p class="font-bold">⚠️ ALERTA METODOLÓGICA: La pregunta adelanta la solución técnica.</p>
+                    <p>Se detectaron términos de implementación dentro de la pregunta (<strong>${found.join(', ')}</strong>). Recuerde: la pregunta debe enfocarse en el <strong>problema o necesidad</strong> (ej. <em>"¿De qué manera la ausencia de... incide en...?"</em>), reservando la solución tecnológica para los <strong>Objetivos</strong>.</p>
+                `;
+            } else if (!hasQuestionMarks) {
+                box.className = 'p-4 rounded-xl bg-amber-50 border border-amber-300 text-amber-900 text-xs sm:text-sm';
+                box.innerHTML = `<p class="font-bold">⚠️ FORMATO INCOMPLETO: Asegúrese de abrir (¿) y cerrar (?) correctamente los signos de interrogación.</p>`;
+            } else {
+                box.className = 'p-4 rounded-xl bg-emerald-50 border border-emerald-300 text-emerald-900 text-xs sm:text-sm space-y-1.5';
+                box.innerHTML = `
+                    <p class="font-bold">✅ REDACCIÓN IDÓNEA: Pregunta abierta centrada en la problemática.</p>
+                    <p>No adelanta herramientas ni responde por sí misma. Ahora asegúrese de que su <strong>Objetivo</strong> correspondiente responda directamente a esta pregunta aplicando <strong>Qué + Cómo + Para</strong>.</p>
+                `;
+            }
+            box.classList.remove('hidden');
+        }
+
+        function buildAndValidateObjective() {
+            const que = document.getElementById('obj-que').value.trim();
+            const como = document.getElementById('obj-como').value.trim();
+            const para = document.getElementById('obj-para').value.trim();
+            const box = document.getElementById('obj-builder-result');
+
+            if (!que || !como || !para) {
+                box.className = 'p-4 rounded-xl bg-rose-50 border border-rose-300 text-rose-900 text-xs sm:text-sm';
+                box.innerHTML = `<p class="font-bold">⚠️ OBJETIVO INCOMPLETO: Faltan componentes obligatorios.</p><p>Todo objetivo general o específico debe llenar los tres campos: <strong>Qué</strong>, <strong>Cómo</strong> y <strong>Para</strong>.</p>`;
+                box.classList.remove('hidden');
+                return;
+            }
+
+            const firstWord = que.split(/\s+/)[0].toLowerCase();
+            const isInfinitive = /(ar|er|ir)$/.test(firstWord);
+
+            box.className = 'p-4 rounded-xl bg-slate-900 text-slate-100 text-xs sm:text-sm leading-relaxed space-y-3';
+            box.innerHTML = `
+                <div class="flex items-center justify-between">
+                    <span class="text-xs font-bold uppercase tracking-wider text-emerald-400">✅ Objetivo Estructurado Correctamente</span>
+                    ${!isInfinitive ? '<span class="text-xs bg-amber-500 text-slate-950 px-2 py-0.5 rounded font-bold">Revisar: inicie con verbo en infinitivo (-ar, -er, -ir)</span>' : ''}
+                </div>
+                <p class="leading-relaxed">
+                    <span class="bg-puce-blue text-white px-2 py-0.5 rounded font-semibold">[QUÉ] ${que}</span>
+                    <span class="bg-sky-700 text-white px-2 py-0.5 rounded font-semibold">[CÓMO] ${como}</span>
+                    <span class="bg-emerald-700 text-white px-2 py-0.5 rounded font-semibold">[PARA] ${para}.</span>
+                </p>
+                <p class="text-xs text-slate-300 border-t border-slate-700 pt-2">
+                    <strong>Texto limpio listo para copiar a su informe:</strong><br>
+                    "${que} ${como}, ${para}."
+                </p>
+            `;
+            box.classList.remove('hidden');
+        }
+    </script>
+</body>
+</html>
